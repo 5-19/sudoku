@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="preconnect" href="https://rsms.me/">
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="container">
@@ -29,10 +29,10 @@
         <div id="numpad"></div>
     </div>
     
-    <dialog id="confirm-new">
-        <p>Start a new puzzle?</p>
+    <dialog id="confirm-new" autofocus>
+        <p id="dialog-text"></p>
         <form method="dialog">
-            <button value="cancel" autofocus>Cancel</button>
+            <button id="dialog-cancel" value="cancel">Cancel</button>
             <button value="yes">New puzzle</button>
         </form>
     </dialog>

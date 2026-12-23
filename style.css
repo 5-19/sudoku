@@ -8,6 +8,7 @@
     --wrong: #ffcccc;
     --wrong-focus: #ffb3b3;
     --highlight: #e2ebf3;
+    --input: #4a78b5;
 }
 
 :root.dark-mode {
@@ -21,6 +22,7 @@
     --wrong: #6b2b2f;
     --wrong-focus: #8a363b;
     --highlight: #1f2d3d;
+    --input: #8fb8ee;
 }
 
 :root {
@@ -78,7 +80,7 @@ body {
     margin: 0;
     font-family: inherit;
     font-weight: inherit;
-    color: inherit;
+    color: var(--input);
     transition: color 0.2s, text-shadow 0.2s;
     background-color: var(--bg);
 }
@@ -86,6 +88,7 @@ body {
 #board input[readonly] {
     font-weight: inherit;
     background-color: var(--clue);
+    color: var(--text);
 }
 
 #board input.highlight {
@@ -169,6 +172,7 @@ body {
     color: var(--text);
     text-align: center;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    outline: none;
 }
 
 #confirm-new::backdrop {

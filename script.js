@@ -64,10 +64,16 @@ for (const value of [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫']) {
 
 const newDialog = document.querySelector('#confirm-new');
 
-document.querySelector('#new').addEventListener('click', () => {
+function openDialog(message, cancelText) {
+    document.querySelector('#dialog-text').textContent = message;
+    document.querySelector('#dialog-cancel').textContent = cancelText;
     newDialog.returnValue='';
     newDialog.showModal();
-});
+};
+
+document.querySelector('#new').addEventListener('click', () => {
+    openDialog('Start a new puzzle?', 'Cancel');
+})
 
 newDialog.addEventListener('close', () => {
     if (newDialog.returnValue === 'yes') location.reload();
@@ -100,3 +106,5 @@ boardElement.addEventListener('focusin', (e) => {
         input.classList.toggle('highlight', sameRow || sameCol);
     });
 });
+
+updateNumpad();
