@@ -6,7 +6,7 @@ Simple and ad-free sudoku I built for fun and to play on my phone.
 
 ## Features
 - Puzzles generated in the browser, each with a unique solution
-- Wrong numbers get highlighted
+- Wrong numbers are highlighted
 - Timer with pause
 - Light and dark mode
 - Number row for touch screens
