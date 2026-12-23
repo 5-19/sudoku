@@ -1,5 +1,8 @@
 const boardElement = document.querySelector('#board');
-const { puzzle, solution } = generate(30);
+
+const saved = JSON.parse(localStorage.getItem('game'));
+
+const { puzzle, solution } = saved ?? generate(30);
 
 for (let row = 0; row < 9; row++) {
     for (let col = 0; col < 9; col++) {
@@ -11,6 +14,9 @@ for (let row = 0; row < 9; row++) {
             input.value = puzzle[row][col];
             input.readOnly = true;
         } else {
+            input.value = saved?.values[row * 9 + col] ?? '';
+            input.classList.toggle('wrong', input.value !== '' && Number(input.value)!== solution[row][col]);
+            
             input.addEventListener('input', () => {
                 input.value = input.value.replace(/[^1-9]/g, '');
 
@@ -19,6 +25,7 @@ for (let row = 0; row < 9; row++) {
 
                 updateNumpad();
                 stopTimer();
+                saveGame();
             });
 
         }
@@ -64,6 +71,15 @@ for (const value of [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫']) {
 
 const newDialog = document.querySelector('#confirm-new');
 
+let discard = false;
+
+newDialog.addEventListener('close', () => {
+    if (newDialog.returnValue !== 'yes') return;
+    discard = true;
+    localStorage.removeItem('game');
+    location.reload();
+});
+
 function openDialog(message, cancelText) {
     document.querySelector('#dialog-text').textContent = message;
     document.querySelector('#dialog-cancel').textContent = cancelText;
@@ -74,10 +90,6 @@ function openDialog(message, cancelText) {
 document.querySelector('#new').addEventListener('click', () => {
     openDialog('Start a new puzzle?', 'Cancel');
 })
-
-newDialog.addEventListener('close', () => {
-    if (newDialog.returnValue === 'yes') location.reload();
-});
 
 function updateNumpad() {
     const inputs = [...boardElement.querySelectorAll('input')];
@@ -105,6 +117,30 @@ boardElement.addEventListener('focusin', (e) => {
         const sameCol = i % 9 === col;
         input.classList.toggle('highlight', sameRow || sameCol);
     });
+});
+
+function saveGame() {
+    if (discard || pauseButton.disabled) return;
+
+    localStorage.setItem('game', JSON.stringify({
+        puzzle,
+        solution,
+        values: [...boardElement.querySelectorAll('input')].map(input => input.value),
+        elapsed: elapsed + (paused ? 0 : Date.now() - startTime),
+    }));
+}
+
+if (saved) {
+    elapsed = saved.elapsed;
+    updateTimer();
+}
+
+saveGame();
+
+document.addEventListener('visibilitychange', () => {
+    if(!document.hidden) return;
+    if(!paused) pauseButton.click();
+    saveGame();
 });
 
 updateNumpad();

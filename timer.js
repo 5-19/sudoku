@@ -41,8 +41,10 @@ function stopTimer() {
         updateTimer();
         clearInterval(timerId);
         pauseButton.disabled = true;
-        
+
         inputs.forEach(input => input.readOnly = true);
         openDialog(`Solved in ${timerElement.textContent}!`, 'Close');
+
+        localStorage.removeItem('game');
     }
 }
