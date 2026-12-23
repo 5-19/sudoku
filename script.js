@@ -17,6 +17,7 @@ for (let row = 0; row < 9; row++) {
                 const isWrong = input.value !== '' && Number(input.value) !== solution[row][col];
                 input.classList.toggle('wrong', isWrong);
 
+                updateNumpad();
                 stopTimer();
             });
 
@@ -70,4 +71,32 @@ document.querySelector('#new').addEventListener('click', () => {
 
 newDialog.addEventListener('close', () => {
     if (newDialog.returnValue === 'yes') location.reload();
+});
+
+function updateNumpad() {
+    const inputs = [...boardElement.querySelectorAll('input')];
+
+    for (const button of numpad.querySelectorAll('button')) {
+        const value = button.textContent;
+        if ( value === '⌫') continue;
+
+        const count = inputs.filter(
+            input => input.value === value && !input.classList.contains('wrong')
+        ).length;
+
+        button.disabled = count === 9;
+    }
+}
+
+boardElement.addEventListener('focusin', (e) => {
+    const inputs = [...boardElement.querySelectorAll('input')];
+    const index = inputs.indexOf(e.target);
+    const row = Math.floor(index / 9);
+    const col = index % 9;
+
+    inputs.forEach((input, i) => {
+        const sameRow = Math.floor(i / 9) === row;
+        const sameCol = i % 9 === col;
+        input.classList.toggle('highlight', sameRow || sameCol);
+    });
 });

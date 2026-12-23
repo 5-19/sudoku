@@ -7,6 +7,7 @@
     --focus: #bbdefb;
     --wrong: #ffcccc;
     --wrong-focus: #ffb3b3;
+    --highlight: #e2ebf3;
 }
 
 :root.dark-mode {
@@ -19,6 +20,7 @@
     --focus: #2d4f73;
     --wrong: #6b2b2f;
     --wrong-focus: #8a363b;
+    --highlight: #1f2d3d;
 }
 
 :root {
@@ -86,6 +88,10 @@ body {
     background-color: var(--clue);
 }
 
+#board input.highlight {
+    background-color: var(--highlight);
+}
+
 #board input:focus {
     outline: none;
     background-color: var(--focus);
@@ -144,6 +150,10 @@ body {
     font: inherit;
     font-size: 2rem;
     touch-action: manipulation;
+}
+
+#numpad button:disabled {
+    opacity: 0.25;
 }
 
 #new { margin-right: auto; }
