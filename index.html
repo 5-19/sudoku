@@ -4,11 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="board"></div>
+    <div id="container">
+        <div id="toolbar">
+            <button id="theme" type="button" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>            
+            <button id="pause" type="button" aria-label="Pause">
+                <i class="fa-regular fa-circle-pause"></i>
+            </button>                    
+            <div id="timer">00:00</div>
+        </div>
+
+        <div id="board"></div>
+    </div>
     
+    <script src="theme.js"></script>
+    <script src="timer.js"></script>
     <script src="sudoku.js"></script>
     <script src="script.js"></script>
 </body>

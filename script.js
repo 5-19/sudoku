@@ -13,6 +13,11 @@ for (let row = 0; row < 9; row++) {
         } else {
             input.addEventListener('input', () => {
                 input.value = input.value.replace(/[^1-9]/g, '');
+
+                const isWrong = input.value !== '' && Number(input.value) !== solution[row][col];
+                input.classList.toggle('wrong', isWrong);
+
+                stopTimer();
             });
 
         }
@@ -23,3 +28,15 @@ for (let row = 0; row < 9; row++) {
         boardElement.appendChild(input);
     }
 }
+
+const moves = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 };
+
+boardElement.addEventListener('keydown', (event) => {
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+
+    const inputs = [...boardElement.querySelectorAll('input')];
+    const next = inputs.indexOf(event.target) + moves[event.key];
+
+    if (inputs[next]) inputs[next].focus();
+});
