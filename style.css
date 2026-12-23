@@ -61,11 +61,6 @@ body {
     box-sizing: border-box;
 }
 
-#board.paused input{
-    color: transparent;
-    text-shadow: 0 0 12px var(--line);
-}
-
 #board input {
     width: 100%;
     min-width: 0;
@@ -197,4 +192,9 @@ body {
 
 #confirm-new button[value="yes"] {
     background-color: var(--focus);
+}
+
+#board.paused input{
+    color: transparent;
+    text-shadow: 0 0 12px var(--line);
 }
