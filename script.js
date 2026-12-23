@@ -4,7 +4,7 @@ const { puzzle, solution } = generate(30);
 for (let row = 0; row < 9; row++) {
     for (let col = 0; col < 9; col++) {
         const input = document.createElement('input');
-        input.inputMode = 'numeric';
+        input.inputMode = 'none';
         input.maxLength = 1;
 
         if (puzzle[row][col] !== 0) {
@@ -39,4 +39,35 @@ boardElement.addEventListener('keydown', (event) => {
     const next = inputs.indexOf(event.target) + moves[event.key];
 
     if (inputs[next]) inputs[next].focus();
+});
+
+const numpad = document.querySelector('#numpad');
+let selected = null;
+
+boardElement.addEventListener('focusin', (event) => selected = event.target);
+
+for (const value of [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫']) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = value;
+
+    button.addEventListener('click', () => {
+        if (!selected || selected.readOnly || paused) return;
+        selected.value = value === '⌫' ? '' : value;
+        selected.dispatchEvent(new Event('input'));
+        selected.focus();
+    });
+
+    numpad.appendChild(button);
+}
+
+const newDialog = document.querySelector('#confirm-new');
+
+document.querySelector('#new').addEventListener('click', () => {
+    newDialog.returnValue='';
+    newDialog.showModal();
+});
+
+newDialog.addEventListener('close', () => {
+    if (newDialog.returnValue === 'yes') location.reload();
 });

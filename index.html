@@ -3,18 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sudoku</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="preconnect" href="https://rsms.me/">
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <div id="container">
         <div id="toolbar">
             <button id="theme" type="button" aria-label="Toggle theme">
                 <i class="fa-solid fa-moon"></i>
-            </button>            
+            </button>         
+            <button id="new" type="button" aria-label="New game">
+                <i class="fa-solid fa-arrow-rotate-left"></i> 
+            </button>
             <button id="pause" type="button" aria-label="Pause">
                 <i class="fa-regular fa-circle-pause"></i>
             </button>                    
@@ -22,8 +25,18 @@
         </div>
 
         <div id="board"></div>
+
+        <div id="numpad"></div>
     </div>
     
+    <dialog id="confirm-new">
+        <p>Start a new puzzle?</p>
+        <form method="dialog">
+            <button value="cancel" autofocus>Cancel</button>
+            <button value="yes">New puzzle</button>
+        </form>
+    </dialog>
+
     <script src="theme.js"></script>
     <script src="timer.js"></script>
     <script src="sudoku.js"></script>

@@ -59,7 +59,7 @@ body {
 
 #board.paused input{
     color: transparent;
-    text-shadow: 0 0 15px var(--line);
+    text-shadow: 0 0 12px var(--line);
 }
 
 #board input {
@@ -112,9 +112,9 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-#pause, #theme {
-    display: block;   /* sits on the right, under the timer */
-    width: 44px;            /* comfortable to tap */
+#pause, #theme, #new {
+    display: block;
+    width: 44px;       
     height: 44px;
     border: none;
     border-radius: 50%;
@@ -126,7 +126,61 @@ body {
     padding: 0;
 }
 
-#theme { margin-right: auto; }
+#numpad {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    margin-top: 16px;
+}
+
+#numpad button {
+    min-width: 0;
+    height: 52px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 2rem;
+    touch-action: manipulation;
+}
+
+#new { margin-right: auto; }
 
 #pause:active { transform: scale(0.95); }
 #pause:disabled { opacity: 0.4; cursor: default; }
+
+#confirm-new {
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    background-color: var(--bg);
+    color: var(--text);
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#confirm-new::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+#confirm-new form {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+#confirm-new button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--clue);
+    color: var(--text);
+    font: inherit;
+}
+
+#confirm-new button[value="yes"] {
+    background-color: var(--focus);
+}
