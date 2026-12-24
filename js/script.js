@@ -46,6 +46,7 @@ boardElement.addEventListener('keydown', (event) => {
     const inputs = [...boardElement.querySelectorAll('input')];
     const next = inputs.indexOf(event.target) + moves[event.key];
 
+    if (Math.abs(moves[event.key]) === 1 && Math.floor(next/9) !== Math.floor(inputs.indexOf(event.target)/9)) return;
     if (inputs[next]) inputs[next].focus();
 });
 
